@@ -37,6 +37,8 @@ const PRODUCTS = {
   j2: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket (Navy)", price: 120 },
   j3: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket (Khaki)", price: 120 },
   j4: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket (Red Brown)", price: 120 },
+  s6: { name: "H\u00f8nt\u00e9rx Crest Raglan Sweatshirt", price: 65 },
+  c8: { name: "H\u00f8nt\u00e9rx Crest Cap (Khaki)", price: 35 },
   s5: { name: "H\u00f8nt\u00e9rx Verdant Raglan Sweatshirt", price: 65 },
   s4: { name: "H\u00f8nt\u00e9rx Aurum Paw Raglan Sweatshirt", price: 65 },
   s1: { name: "H\u00f8nt\u00e9rx Midnight Paw Raglan Sweatshirt", price: 65 },
@@ -64,10 +66,11 @@ module.exports = async (req, res) => {
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
     const p = new URLSearchParams();
     let subtotal = 0, n = 0;
-    const BUNDLE = { a: 's4', b: 'c7', off: 10 }; // sweatshirt + cap bundle: each pair saves BUNDLE.off
+    const BUNDLES = [{ a: 's4', b: 'c7', off: 10 }, { a: 's6', b: 'c8', off: 10 }]; // sweatshirt + cap bundles: each pair saves `off`
     const tot = id => items.filter(it => it.id === id).reduce((k, it) => k + Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1)), 0);
-    const left = { [BUNDLE.a]: Math.min(tot(BUNDLE.a), tot(BUNDLE.b)) };
-    left[BUNDLE.b] = left[BUNDLE.a];
+    const left = {}, offOf = {};
+    let hasBundle = false;
+    for (const B of BUNDLES) { const k = Math.min(tot(B.a), tot(B.b)); left[B.a] = k; left[B.b] = k; offOf[B.a] = B.off; offOf[B.b] = B.off; if (k > 0) hasBundle = true; }
     const addLine = (name, qty, price) => {
       p.append(`line_items[${n}][quantity]`, String(qty));
       p.append(`line_items[${n}][price_data][currency]`, cur);
@@ -83,18 +86,21 @@ module.exports = async (req, res) => {
       const label = [it.color, it.size].filter(Boolean).join(' / ');
       const name = label ? `${prod.name} — ${label}` : prod.name;
       const b = Math.min(qty, left[it.id] || 0);
-      if (b > 0) { left[it.id] -= b; addLine(`${name} (bundle)`, b, prod.price - BUNDLE.off / 2); }
+      if (b > 0) { left[it.id] -= b; addLine(`${name} (bundle)`, b, prod.price - offOf[it.id] / 2); }
       if (qty - b > 0) addLine(name, qty - b, prod.price);
     }
     if (!n) { res.status(400).json({ error: 'Your cart is empty.' }); return; }
     const origin = process.env.SITE_URL || `https://${req.headers.host}`;
     p.append('mode', 'payment');
     p.append('phone_number_collection[enabled]', 'true');
+    if (body.code && hasBundle) {
+      res.status(400).json({ error: 'Discount codes can\u2019t be used with bundle savings. Remove the code to keep your bundle price.' }); return;
+    }
     if (body.code) {
       const hit = await findCode(body.code);
       if (!hit) { res.status(400).json({ error: 'That discount code is no longer valid. Remove it and try again.' }); return; }
-      p.append('discounts[0][promotion_code]', hit.id); // 10% off the whole order
-    } else {
+      p.append('discounts[0][promotion_code]', hit.id); // welcome code (percent or fixed amount)
+    } else if (!hasBundle) {
       p.append('allow_promotion_codes', 'true');
     }
     p.append('success_url', `${origin}/success.html`);

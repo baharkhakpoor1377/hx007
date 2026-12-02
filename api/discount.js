@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
   try {
     const hit = await findCode(req.query && req.query.code);
     if (!hit) { res.status(200).json({ ok: false, error: 'That code isn’t valid or was already used.' }); return; }
-    res.status(200).json({ ok: true, code: hit.code, percent: hit.percent });
+    res.status(200).json({ ok: true, code: hit.code, percent: hit.percent, amount: hit.amount });
   } catch (e) {
     res.status(500).json({ ok: false, error: 'Could not check the code. Try again.' });
   }

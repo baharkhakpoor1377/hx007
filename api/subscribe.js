@@ -1,4 +1,4 @@
-// Saves a customer's email in Stripe (Customers) and creates a personal 10% code.
+// Saves a customer's email in Stripe (Customers) and creates a personal $10-off code.
 // Needs STRIPE_SECRET_KEY in Vercel.
 const crypto = require('crypto');
 const { st, hasKey } = require('./_stripe');
@@ -31,10 +31,10 @@ module.exports = async (req, res) => {
       res.status(409).json({ error: 'This email has already claimed its welcome code. It can only be used once.' }); return;
     }
 
-    // One shared 10% coupon, created the first time.
-    const c = await st('/coupons/HX10', 'GET');
+    // One shared $10-off coupon (same amount in CAD and USD), created the first time.
+    const c = await st('/coupons/HX10OFF', 'GET');
     if (!c.ok) {
-      const mk = await st('/coupons', 'POST', new URLSearchParams({ id: 'HX10', percent_off: '10', duration: 'once', name: 'Welcome 10% off' }));
+      const mk = await st('/coupons', 'POST', new URLSearchParams({ id: 'HX10OFF', amount_off: '1000', currency: 'cad', 'currency_options[usd][amount_off]': '1000', duration: 'once', name: 'Welcome $10 off' }));
       if (!mk.ok) { res.status(500).json({ error: 'Could not create your code. Please try again.' }); return; }
     }
 
@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
     for (let i = 0; i < 8 && !code; i++) {
       const tryCode = makeCode();
       const pc = await st('/promotion_codes', 'POST', new URLSearchParams({
-        coupon: 'HX10', code: tryCode, max_redemptions: '1', 'metadata[email]': email
+        coupon: 'HX10OFF', code: tryCode, max_redemptions: '1', 'metadata[email]': email
       }));
       if (pc.ok) code = tryCode;
     }

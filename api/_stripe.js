@@ -14,7 +14,7 @@ async function st(path, method, params) {
   const j = await r.json();
   return { ok: r.ok, status: r.status, j };
 }
-// Finds an active promotion code and returns { id, percent, code } or null.
+// Finds an active promotion code and returns { id, percent, amount, code } or null.
 async function findCode(raw) {
   const code = String(raw || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
   if (!code) return null;
@@ -22,7 +22,8 @@ async function findCode(raw) {
   const pc = r.ok && r.j.data && r.j.data[0];
   if (!pc || !pc.coupon || !pc.coupon.valid) return null;
   if (pc.max_redemptions && pc.times_redeemed >= pc.max_redemptions) return null;
-  if (!pc.coupon.percent_off) return null;
-  return { id: pc.id, percent: pc.coupon.percent_off, code: pc.code };
+  const cp = pc.coupon;
+  if (!cp.percent_off && !cp.amount_off) return null;
+  return { id: pc.id, percent: cp.percent_off || 0, amount: cp.amount_off ? cp.amount_off / 100 : 0, code: pc.code };
 }
 module.exports = { st, findCode, hasKey: () => !!KEY };
