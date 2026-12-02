@@ -7,7 +7,6 @@ const PRODUCTS = {
   t5: { name: "H\u00f8nt\u00e9rx Shadow Paw Oversized Tee", price: 45 },
   t8: { name: "H\u00f8nt\u00e9rx Liberty Paw Oversized Tee", price: 45 },
   t10: { name: "H\u00f8nt\u00e9rx Crimson Paw Oversized Tee", price: 45 },
-  t11: { name: "H\u00f8nt\u00e9rx Navy Paw Oversized Tee", price: 45 },
   h1: { name: "H\u00f8nt\u00e9rx Midnight Blue Paw Hoodie", price: 85 },
   h2: { name: "H\u00f8nt\u00e9rx Crimson Paw Hoodie", price: 85 },
   h3: { name: "H\u00f8nt\u00e9rx Carolina Blue Paw Hoodie", price: 85 },
