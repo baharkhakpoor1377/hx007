@@ -5,7 +5,6 @@ const PRODUCTS = {
   t2: { name: "H\u00f8nt\u00e9rx Ember Paw II Oversized Tee", price: 45 },
   t4: { name: "H\u00f8nt\u00e9rx Wild Paw Oversized Tee", price: 45 },
   t5: { name: "H\u00f8nt\u00e9rx Shadow Paw Oversized Tee", price: 45 },
-  t6: { name: "H\u00f8nt\u00e9rx Prism Paw Oversized Tee", price: 45 },
   t8: { name: "H\u00f8nt\u00e9rx Liberty Paw Oversized Tee", price: 45 },
   t10: { name: "H\u00f8nt\u00e9rx Crimson Paw Oversized Tee", price: 45 },
   t11: { name: "H\u00f8nt\u00e9rx Navy Paw Oversized Tee", price: 45 },
