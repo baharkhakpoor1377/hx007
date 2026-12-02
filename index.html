@@ -980,10 +980,10 @@ function renderModal(){
           <div class="qty"><button data-mq="-1" aria-label="Decrease">−</button><span>${m.qty}</span><button data-mq="1" aria-label="Increase">+</button></div></div>
         <div class="err" id="err" role="alert">${m.err || ''}</div>
         <button class="dkbtn" data-add><span class="in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#metal)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/></svg>Add to cart · ${money(p.price * m.qty)}</span></button>
-        ${p.id===BUNDLE.a ? (()=>{ const cp = byId(BUNDLE.b), tot = p.price + cp.price, save = BUNDLE.off; return `<div class="bundle"><div class="b-head"><span>Buy together</span><span>Save ${money(save)}</span></div>
+        ${(p.id===BUNDLE.a||p.id===BUNDLE.b) ? (()=>{ const isA = p.id===BUNDLE.a, op = byId(isA?BUNDLE.b:BUNDLE.a), tot = p.price + op.price, save = BUNDLE.off, osz = op.sizes||SIZES; return `<div class="bundle"><div class="b-head"><span>Buy together</span><span>Save ${money(save)}</span></div>
           <div class="b-body"><div class="b-row"><img src="${p.imgs[0]}" alt=""><span>${p.name}</span><b>${money(p.price)}</b></div>
-          <div class="b-row"><img src="${cp.imgs[0]}" alt=""><span>${cp.name}</span><b>${money(cp.price)}</b></div>
-          <div class="b-cap"><span>Cap size</span><div class="sizes">${cp.sizes.map(z=>`<button class="size ${z===m.bsize?'on':''}" data-bsize="${z}" aria-pressed="${z===m.bsize}">${z}</button>`).join('')}</div></div>
+          <div class="b-row"><img src="${op.imgs[0]}" alt=""><span>${op.name}</span><b>${money(op.price)}</b></div>
+          <div class="b-cap"><span>${isA?'Cap size':'Sweatshirt size'}</span><div class="sizes">${osz.map(z=>`<button class="size ${z===m.bsize?'on':''}" data-bsize="${z}" aria-pressed="${z===m.bsize}">${z}</button>`).join('')}</div></div>
           <div class="b-save"><span>Bundle savings</span><span>−${money(save)}</span></div><div class="b-line"></div>
           <div class="b-tot"><span>Bundle price</span><span><s>${money(tot)}</s> <b>${money(tot-save)}</b></span></div>
           <button class="b-add" data-addbundle>Add bundle to cart</button><div class="err" id="berr" role="alert">${m.berr||''}</div></div></div>`; })() : ''}
@@ -1058,9 +1058,9 @@ document.addEventListener('click', e => {
   if (d.sw) { state.modal.color = d.sw; return renderModal(); }
   if (d.size) { state.modal.size = d.size; state.modal.err = ''; return renderModal(); }
   if (d.bsize) { state.modal.bsize = d.bsize; state.modal.berr = ''; return renderModal(); }
-  if ('addbundle' in d) { const m = state.modal; if (!m.size || !m.bsize) { m.berr = !m.size ? 'Choose the sweatshirt size above, then the cap size.' : 'Please choose the cap size.'; return renderModal(); }
+  if ('addbundle' in d) { const m = state.modal, isA = m.id===BUNDLE.a; if (!m.size || !m.bsize) { m.berr = !m.size ? (isA?'Choose the sweatshirt size above, then the cap size.':'Choose the cap size above, then the sweatshirt size.') : (isA?'Please choose the cap size.':'Please choose the sweatshirt size.'); return renderModal(); }
     const add = (id,color,size) => { const ex = state.cart.find(l => l.id===id && l.color===color && l.size===size); if (ex) ex.qty += 1; else state.cart.push({id,color,size,qty:1}); };
-    add(BUNDLE.a, m.color, m.size); add(BUNDLE.b, byId(BUNDLE.b).colors[0], m.bsize); state.modal = null; state.drawer = true; return renderModal(); }
+    const oid = isA?BUNDLE.b:BUNDLE.a; add(m.id, m.color, m.size); add(oid, byId(oid).colors[0], m.bsize); state.modal = null; state.drawer = true; return renderModal(); }
   if (d.mq) { state.modal.qty = Math.max(1, Math.min(10, state.modal.qty + +d.mq)); return renderModal(); }
   if ('add' in d) return addToCart();
   if (d.lq) { const [i,n] = d.lq.split(':'); state.cart[i].qty += +n; if (state.cart[i].qty < 1) state.cart.splice(i,1); return renderModal(); }
