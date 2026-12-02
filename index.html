@@ -780,7 +780,6 @@ const PRODUCTS = [
   {id:'t10',cat:'honterx',name:"Crimson Paw Oversized Tee",price:45,colors:['white'],kind:'tee',imgs:["img/p/t10-back.webp", "img/p/t10-front.webp", "img/p/t10-left.webp", "img/p/t10-right.webp"],desc:"Oversized, high-neck organic cotton tee with a small paw print on the chest."},
   {id:'h1',cat:'hoodies',name:"Midnight Blue Paw Hoodie",price:85,colors:['black'],kind:'hoodie',imgs:["img/p/h1-front.webp", "img/p/h1-back.webp", "img/p/h1-left.webp", "img/p/h1-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
   {id:'h2',cat:'hoodies',name:"Crimson Paw Hoodie",price:85,colors:['black'],kind:'hoodie',imgs:["img/p/h2-front.webp", "img/p/h2-back.webp", "img/p/h2-left.webp", "img/p/h2-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
-  {id:'h3',cat:'hoodies',name:"Carolina Blue Paw Hoodie",price:85,colors:['carolina'],kind:'hoodie',imgs:["img/p/h3-front.webp", "img/p/h3-back.webp", "img/p/h3-left.webp", "img/p/h3-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
   {id:'h4',cat:'hoodies',name:"Forest Green Paw Hoodie",price:85,colors:['green'],kind:'hoodie',imgs:["img/p/h4-front.webp", "img/p/h4-back.webp", "img/p/h4-left.webp", "img/p/h4-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
   {id:'h6',cat:'hoodies',name:"Burgundy Paw Hoodie",price:85,colors:['burgundy'],kind:'hoodie',imgs:["img/p/h6-front.webp", "img/p/h6-back.webp", "img/p/h6-left.webp", "img/p/h6-right.webp"],desc:"Heavyweight fleece with an embroidered paw on the chest."},
   {id:'h7',cat:'hoodies',name:"Cobalt Paw Hoodie",price:85,colors:['black'],kind:'hoodie',imgs:["img/p/h7-front.webp", "img/p/h7-back.webp", "img/p/h7-left.webp", "img/p/h7-right.webp"],desc:"Heavyweight fleece with an embroidered paw on the chest."},
@@ -811,7 +810,7 @@ const PRODUCTS = [
   {id:'c6',cat:'caps',name:"Ember Paw Cap (Black)",price:35,colors:['black'],kind:'cap',sizes:['S/M','L/XL'],imgs:["img/p/c6-front.webp", "img/p/c6-back.webp", "img/p/c6-left.webp", "img/p/c6-right.webp"],desc:"Structured Flexfit cap with a bold embroidered paw, curved visor and silver undervisor."},
 ];
 /* newest first */
-(function(){const N=['c8','t27','s6','h19','t25','c7','t23','h1','s5','t22','c6','t21','s4','h2','t20','c5','t19','h3','s2','t18','c4','t17','s1','h4','t16','c3','t15','h6','t7','c2','t14','h7','t2','c1','t4','h10','t8','t10','h11','t13','h12','h16','h17','h18','j1','j2','j3','j4'];const r=id=>{const i=N.indexOf(id);return i<0?999:i};PRODUCTS.sort((x,y)=>r(x.id)-r(y.id))})();
+(function(){const N=['c8','t27','s6','h19','t25','c7','t23','h1','s5','t22','c6','t21','s4','h2','t20','c5','t19','s2','t18','c4','t17','s1','h4','t16','c3','t15','h6','t7','c2','t14','h7','t2','c1','t4','h10','t8','t10','h11','t13','h12','h16','h17','h18','j1','j2','j3','j4'];const r=id=>{const i=N.indexOf(id);return i<0?999:i};PRODUCTS.sort((x,y)=>r(x.id)-r(y.id))})();
 
 /* ============ GARMENT ART (placeholders on white) ============ */
 const inkFor = hex => { const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255; return (r*.3+g*.59+b*.11)>150 ? '#1b1b1d' : '#ececef'; };
