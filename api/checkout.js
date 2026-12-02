@@ -10,7 +10,6 @@ const PRODUCTS = {
   h2: { name: "H\u00f8nt\u00e9rx Crimson Paw Hoodie", price: 85 },
   h3: { name: "H\u00f8nt\u00e9rx Carolina Blue Paw Hoodie", price: 85 },
   h4: { name: "H\u00f8nt\u00e9rx Forest Green Paw Hoodie", price: 85 },
-  h5: { name: "H\u00f8nt\u00e9rx Gold Paw Hoodie", price: 85 },
   h6: { name: "H\u00f8nt\u00e9rx Burgundy Paw Hoodie", price: 85 },
   h7: { name: "H\u00f8nt\u00e9rx Cobalt Paw Hoodie", price: 85 },
   h10: { name: "H\u00f8nt\u00e9rx Bronze Paw Hoodie", price: 85 },
