@@ -620,6 +620,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:680px){
 .links .link{border:1px solid transparent !important;background:linear-gradient(#0b0b0d,#0b0b0d) padding-box,conic-gradient(from var(--a),#10388a 0deg,#2b6c99 70deg,#a8541a 180deg,#9a6a3c 230deg,#10388a 360deg) border-box !important;animation:spin 6s linear infinite !important;box-shadow:0 0 8px rgba(43,108,153,.28)}
 }
+
+.bundle{margin:18px 0 0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.bundle .b-head{padding:10px 16px;background:rgba(232,194,90,.16);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#e8c25a;display:flex;justify-content:space-between}
+.bundle .b-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.bundle .b-row{display:flex;align-items:center;gap:12px;font-size:14px}.bundle .b-row span{flex:1}
+.bundle .b-row img{width:44px;height:44px;border-radius:9px;background:#fff;object-fit:contain}
+.bundle .b-cap{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#a8a8b0}.bundle .b-cap .sizes{margin:0}
+.bundle .b-save{display:flex;justify-content:space-between;font-size:13px;color:#e8c25a}
+.bundle .b-line{height:1px;background:rgba(255,255,255,.12)}
+.bundle .b-tot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a8a8b0}.bundle .b-tot s{color:#8d8d95}.bundle .b-tot b{font-size:20px;color:#f2f2f4}
+.bundle .b-add{margin-top:2px;padding:12px;border-radius:99px;border:0;background:#f2f2f4;color:#111;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 </style>
 </head>
 <body><div id="ld"><div class="box"><div class="fr"><img id="ldim" alt=""></div><div class="brand">HØNTÉRX</div><div class="pct" id="ldpc">000</div><div class="bar"><i id="ldbr"></i></div></div></div>
@@ -876,6 +887,8 @@ function detailsOf(p){
 /* ============ STATE ============ */
 const seen = new Set(), addT = {};
 function syncCount(){ const n = state.cart.reduce((n,l)=>n+l.qty,0); document.querySelector('#cartCount').textContent = n; const c2 = document.querySelector('#cartCount2'); if (c2) { c2.textContent = n; c2.classList.toggle('show', n > 0); } }
+const BUNDLE = {a:'s4', b:'c7', off:10};
+function bundleSave(cart){ const q=id=>cart.filter(l=>l.id===id).reduce((n,l)=>n+l.qty,0); return Math.min(q(BUNDLE.a), q(BUNDLE.b)) * BUNDLE.off; }
 const state = { open:{}, agree:false, agreeErr:false, added:{}, filter:'all', pick:{}, size:{}, cerr:{}, cart:[], modal:null, drawer:false, code:'', pct:0, codeInput:'', dmsg:'' };
 PRODUCTS.forEach(p => state.pick[p.id] = p.colors[0]);
 const $ = s => document.querySelector(s);
@@ -967,12 +980,19 @@ function renderModal(){
           <div class="qty"><button data-mq="-1" aria-label="Decrease">−</button><span>${m.qty}</span><button data-mq="1" aria-label="Increase">+</button></div></div>
         <div class="err" id="err" role="alert">${m.err || ''}</div>
         <button class="dkbtn" data-add><span class="in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#metal)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/></svg>Add to cart · ${money(p.price * m.qty)}</span></button>
+        ${p.id===BUNDLE.a ? (()=>{ const cp = byId(BUNDLE.b), tot = p.price + cp.price, save = BUNDLE.off; return `<div class="bundle"><div class="b-head"><span>Buy together</span><span>Save ${money(save)}</span></div>
+          <div class="b-body"><div class="b-row"><img src="${p.imgs[0]}" alt=""><span>${p.name}</span><b>${money(p.price)}</b></div>
+          <div class="b-row"><img src="${cp.imgs[0]}" alt=""><span>${cp.name}</span><b>${money(cp.price)}</b></div>
+          <div class="b-cap"><span>Cap size</span><div class="sizes">${cp.sizes.map(z=>`<button class="size ${z===m.bsize?'on':''}" data-bsize="${z}" aria-pressed="${z===m.bsize}">${z}</button>`).join('')}</div></div>
+          <div class="b-save"><span>Bundle savings</span><span>−${money(save)}</span></div><div class="b-line"></div>
+          <div class="b-tot"><span>Bundle price</span><span><s>${money(tot)}</s> <b>${money(tot-save)}</b></span></div>
+          <button class="b-add" data-addbundle>Add bundle to cart</button><div class="err" id="berr" role="alert">${m.berr||''}</div></div></div>`; })() : ''}
         ${(()=>{ const d = detailsOf(p), ch = d.chart; return `<div class="m-sec"><div class="opt-label"><b>Details</b></div><ul class="m-list">${d.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></div>
         <div class="m-sec"><div class="opt-label"><b>Size guide</b><span>${d.fit}</span></div><table class="chart"><thead><tr>${ch.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${ch.rows.map(r=>`<tr class="${r[0]===m.size?'on':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${p.cat==='caps'?'':'<p class="fine">Flat measurements in inches. Chest is measured across the body, length from the high point of the shoulder.</p>'}</div>`; })()}
       </div></div></div>`;
   }
   if (cartOpen) {
-    const count = state.cart.reduce((s,l)=>s+l.qty,0), sub = state.cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0);
+    const count = state.cart.reduce((s,l)=>s+l.qty,0), sub0 = state.cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0), bs = bundleSave(state.cart), sub = sub0 - bs;
     html += `<div class="drawer-wrap"><div class="drawer-bg" data-close="drawer"></div>
       <aside class="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
         <div class="d-head"><h2>Cart (${count})</h2><button class="x" style="position:static" data-close="drawer" aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -982,7 +1002,7 @@ function renderModal(){
             <button class="rm" data-rm="${i}">Remove</button></div>
           <div class="price">${money(p.price * l.qty)}</div></div>`; }).join('')
           : `<div class="empty"><h3>Your cart is empty</h3><span>Add a hoodie or tee to get started.</span><button class="btn" data-close="drawer">Keep shopping</button></div>`}</div>
-        ${state.cart.length ? `<div class="d-foot"><div class="sub"><b>Subtotal</b><span>${money(sub)}</span></div>
+        ${state.cart.length ? `<div class="d-foot">${bs?`<div class="sub"><b>Items</b><span>${money(sub0)}</span></div><div class="sub dcr"><b>Bundle savings</b><span>−${money(bs)}</span></div>`:''}<div class="sub"><b>Subtotal</b><span>${money(sub)}</span></div>
           ${state.pct?`<div class="sub dcr"><b>Discount · ${state.pct}% off</b><span>−${money(sub*state.pct/100)}</span></div><div class="sub"><b>Total</b><span>${money(sub-sub*state.pct/100)}</span></div>`:''}
           <div class="disc">${state.pct?`<span class="dtag">${state.code}</span><button type="button" data-copycode="${state.code}">Copy</button><button type="button" data-removecode>Remove</button>`:`<input id="dcode" type="text" placeholder="Discount code" autocomplete="off" autocapitalize="characters" value="${state.codeInput||''}"><button type="button" data-applycode>Apply</button>`}</div>
           <p class="note dmsg" id="dmsg">${state.dmsg||''}</p><p class="note">Shipping and taxes calculated at checkout.</p>
@@ -1011,7 +1031,7 @@ function addToCart(){
 }
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-filter],[data-cat],[data-tab],[data-open],[data-dot],[data-csize],[data-quick],[data-qopen],[data-qadd],[data-close],[data-sw],[data-view],[data-size],[data-mq],[data-add],[data-lq],[data-rm],[data-checkout],#cartBtn,#cartBtn2');
+  const t = e.target.closest('[data-filter],[data-cat],[data-tab],[data-open],[data-dot],[data-csize],[data-quick],[data-qopen],[data-qadd],[data-close],[data-sw],[data-view],[data-size],[data-bsize],[data-addbundle],[data-mq],[data-add],[data-lq],[data-rm],[data-checkout],#cartBtn,#cartBtn2');
   if (!t) return;
   const d = t.dataset;
   if (t.id === 'cartBtn' || t.id === 'cartBtn2') { state.drawer = true; return renderModal(); }
@@ -1037,6 +1057,10 @@ document.addEventListener('click', e => {
   if (d.view) { state.modal.view = +d.view; return renderModal(); }
   if (d.sw) { state.modal.color = d.sw; return renderModal(); }
   if (d.size) { state.modal.size = d.size; state.modal.err = ''; return renderModal(); }
+  if (d.bsize) { state.modal.bsize = d.bsize; state.modal.berr = ''; return renderModal(); }
+  if ('addbundle' in d) { const m = state.modal; if (!m.size || !m.bsize) { m.berr = !m.size ? 'Choose the sweatshirt size above, then the cap size.' : 'Please choose the cap size.'; return renderModal(); }
+    const add = (id,color,size) => { const ex = state.cart.find(l => l.id===id && l.color===color && l.size===size); if (ex) ex.qty += 1; else state.cart.push({id,color,size,qty:1}); };
+    add(BUNDLE.a, m.color, m.size); add(BUNDLE.b, byId(BUNDLE.b).colors[0], m.bsize); state.modal = null; state.drawer = true; return renderModal(); }
   if (d.mq) { state.modal.qty = Math.max(1, Math.min(10, state.modal.qty + +d.mq)); return renderModal(); }
   if ('add' in d) return addToCart();
   if (d.lq) { const [i,n] = d.lq.split(':'); state.cart[i].qty += +n; if (state.cart[i].qty < 1) state.cart.splice(i,1); return renderModal(); }

@@ -64,17 +64,27 @@ module.exports = async (req, res) => {
     const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
     const p = new URLSearchParams();
     let subtotal = 0, n = 0;
+    const BUNDLE = { a: 's4', b: 'c7', off: 10 }; // sweatshirt + cap bundle: each pair saves BUNDLE.off
+    const tot = id => items.filter(it => it.id === id).reduce((k, it) => k + Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1)), 0);
+    const left = { [BUNDLE.a]: Math.min(tot(BUNDLE.a), tot(BUNDLE.b)) };
+    left[BUNDLE.b] = left[BUNDLE.a];
+    const addLine = (name, qty, price) => {
+      p.append(`line_items[${n}][quantity]`, String(qty));
+      p.append(`line_items[${n}][price_data][currency]`, cur);
+      p.append(`line_items[${n}][price_data][unit_amount]`, String(Math.round(price * 100)));
+      p.append(`line_items[${n}][price_data][product_data][name]`, name);
+      subtotal += price * qty;
+      n++;
+    };
     for (const it of items) {
       const prod = PRODUCTS[it.id];
       const qty = Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1));
       if (!prod) continue;
       const label = [it.color, it.size].filter(Boolean).join(' / ');
-      p.append(`line_items[${n}][quantity]`, String(qty));
-      p.append(`line_items[${n}][price_data][currency]`, cur);
-      p.append(`line_items[${n}][price_data][unit_amount]`, String(Math.round(prod.price * 100)));
-      p.append(`line_items[${n}][price_data][product_data][name]`, label ? `${prod.name} — ${label}` : prod.name);
-      subtotal += prod.price * qty;
-      n++;
+      const name = label ? `${prod.name} — ${label}` : prod.name;
+      const b = Math.min(qty, left[it.id] || 0);
+      if (b > 0) { left[it.id] -= b; addLine(`${name} (bundle)`, b, prod.price - BUNDLE.off / 2); }
+      if (qty - b > 0) addLine(name, qty - b, prod.price);
     }
     if (!n) { res.status(400).json({ error: 'Your cart is empty.' }); return; }
     const origin = process.env.SITE_URL || `https://${req.headers.host}`;
