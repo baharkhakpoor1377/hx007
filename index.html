@@ -786,7 +786,6 @@ const PRODUCTS = [
   {id:'h17',cat:'hoodies',name:"Sky Paw Hoodie",price:85,colors:['sky'],kind:'hoodie',imgs:["img/p/h17-front.webp", "img/p/h17-back.webp", "img/p/h17-left.webp", "img/p/h17-right.webp"],desc:"Heavyweight fleece with an embroidered paw on the chest."},
   {id:'h18',cat:'hoodies',name:"Royal Gold Paw Hoodie",price:85,colors:['royal'],kind:'hoodie',imgs:["img/p/h18-front.webp", "img/p/h18-back.webp", "img/p/h18-left.webp", "img/p/h18-right.webp"],desc:"Heavyweight fleece with an embroidered paw on the chest."},
   {id:'h19',cat:'hoodies',name:"Midnight Raglan Hoodie",price:85,colors:['black'],kind:'hoodie',imgs:["img/p/h19-front.webp", "img/p/h19-back.webp", "img/p/h19-left.webp", "img/p/h19-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
-  {id:'h21',cat:'hoodies',name:"Gold Raglan Hoodie",price:85,colors:['black'],kind:'hoodie',imgs:["img/p/h21-front.webp", "img/p/h21-back.webp", "img/p/h21-left.webp", "img/p/h21-right.webp"],desc:"Heavyweight organic fleece with a raglan sleeve and an embroidered paw on the chest."},
   {id:'j1',cat:'hoodies',name:"Sherpa Paw Jacket",price:120,colors:['black'],kind:'hoodie',imgs:["img/p/j1-front.webp", "img/p/j1-back.webp"],desc:"Relaxed-fit sherpa jacket with a full zip, zip pockets and an embroidered paw."},
   {id:'j2',cat:'hoodies',name:"Sherpa Paw Jacket (Navy)",price:120,colors:['navy'],kind:'hoodie',imgs:["img/p/j2-front.webp", "img/p/j2-back.webp"],desc:"Relaxed-fit sherpa jacket with a full zip, zip pockets and an embroidered paw."},
   {id:'j3',cat:'hoodies',name:"Sherpa Paw Jacket (Khaki)",price:120,colors:['khaki'],kind:'hoodie',imgs:["img/p/j3-front.webp", "img/p/j3-back.webp"],desc:"Relaxed-fit sherpa jacket with a full zip, zip pockets and an embroidered paw."},
@@ -803,7 +802,7 @@ const PRODUCTS = [
   {id:'c6',cat:'caps',name:"Ember Paw Cap (Black)",price:35,colors:['black'],kind:'cap',sizes:['S/M','L/XL'],imgs:["img/p/c6-front.webp", "img/p/c6-back.webp", "img/p/c6-left.webp", "img/p/c6-right.webp"],desc:"Structured Flexfit cap with a bold embroidered paw, curved visor and silver undervisor."},
 ];
 /* newest first */
-(function(){const N=['s5','s4','t27','t26','t25','t24','t23','t22','t21','t20','t19','t18','t17','t16','t15','t7','t14','h21','h19','s2','s1','c6','c5','c4','c3','c2','c1'];const r=id=>{const i=N.indexOf(id);return i<0?999:i};PRODUCTS.sort((x,y)=>r(x.id)-r(y.id))})();
+(function(){const N=['s5','s4','t27','t26','t25','t24','t23','t22','t21','t20','t19','t18','t17','t16','t15','t7','t14','h19','s2','s1','c6','c5','c4','c3','c2','c1'];const r=id=>{const i=N.indexOf(id);return i<0?999:i};PRODUCTS.sort((x,y)=>r(x.id)-r(y.id))})();
 
 /* ============ GARMENT ART (placeholders on white) ============ */
 const inkFor = hex => { const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255; return (r*.3+g*.59+b*.11)>150 ? '#1b1b1d' : '#ececef'; };

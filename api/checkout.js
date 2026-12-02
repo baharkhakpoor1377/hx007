@@ -38,7 +38,6 @@ const PRODUCTS = {
   t25: { name: "H\u00f8nt\u00e9rx Breaker Oversized Tee", price: 45 },
   t27: { name: "H\u00f8nt\u00e9rx Archangel Oversized Tee", price: 45 },
   h19: { name: "H\u00f8nt\u00e9rx Midnight Raglan Hoodie", price: 85 },
-  h21: { name: "H\u00f8nt\u00e9rx Gold Raglan Hoodie", price: 85 },
   j1: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket", price: 120 },
   j2: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket (Navy)", price: 120 },
   j3: { name: "H\u00f8nt\u00e9rx Sherpa Paw Jacket (Khaki)", price: 120 },
