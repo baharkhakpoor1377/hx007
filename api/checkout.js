@@ -51,7 +51,7 @@ const PRODUCTS = {
   c6: { name: "H\u00f8nt\u00e9rx Ember Paw Cap (Black)", price: 35 }
 };
 const FREE_SHIPPING_OVER = 150; // free shipping over this subtotal
-const FLAT_SHIPPING = 12;       // otherwise this flat rate
+const FLAT_SHIPPING = 15;       // otherwise this flat rate
 
 const { findCode } = require('./_stripe');
 
@@ -106,7 +106,7 @@ module.exports = async (req, res) => {
     p.append('cancel_url', `${origin}/#shop`);
     p.append('shipping_address_collection[allowed_countries][0]', 'CA');
     p.append('shipping_address_collection[allowed_countries][1]', 'US');
-    const free = subtotal >= FREE_SHIPPING_OVER;
+    const free = subtotal > FREE_SHIPPING_OVER;
     p.append('shipping_options[0][shipping_rate_data][type]', 'fixed_amount');
     p.append('shipping_options[0][shipping_rate_data][display_name]', free ? 'Free shipping' : 'Standard shipping');
     p.append('shipping_options[0][shipping_rate_data][fixed_amount][amount]', free ? '0' : String(FLAT_SHIPPING * 100));

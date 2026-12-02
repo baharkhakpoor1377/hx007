@@ -914,6 +914,7 @@ function detailsOf(p){
 /* ============ STATE ============ */
 const seen = new Set(), addT = {};
 function syncCount(){ const n = state.cart.reduce((n,l)=>n+l.qty,0); document.querySelector('#cartCount').textContent = n; const c2 = document.querySelector('#cartCount2'); if (c2) { c2.textContent = n; c2.classList.toggle('show', n > 0); } }
+const SHIP_FLAT = 15, SHIP_FREE_OVER = 150;
 const BUNDLES = [{a:'s4', b:'c7', off:10}, {a:'s6', b:'c8', off:10}];
 const bundleOf = id => BUNDLES.find(b => b.a===id || b.b===id);
 function bundleSave(cart){ const q=id=>cart.filter(l=>l.id===id).reduce((n,l)=>n+l.qty,0); return BUNDLES.reduce((t,B)=>t+Math.min(q(B.a), q(B.b))*B.off,0); }
@@ -1020,7 +1021,7 @@ function renderModal(){
       </div></div></div>`;
   }
   if (cartOpen) {
-    const count = state.cart.reduce((s,l)=>s+l.qty,0), sub0 = state.cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0), bs = bundleSave(state.cart), sub = sub0 - bs, hasCode = !!(state.pct||state.off), dAmt = (hasCode && !bs) ? (state.pct ? sub*state.pct/100 : Math.min(state.off, sub)) : 0;
+    const count = state.cart.reduce((s,l)=>s+l.qty,0), sub0 = state.cart.reduce((s,l)=>s+l.qty*byId(l.id).price,0), bs = bundleSave(state.cart), sub = sub0 - bs, ship = (sub0 - bundleSave(state.cart)) > SHIP_FREE_OVER ? 0 : SHIP_FLAT, hasCode = !!(state.pct||state.off), dAmt = (hasCode && !bs) ? (state.pct ? sub*state.pct/100 : Math.min(state.off, sub)) : 0;
     html += `<div class="drawer-wrap"><div class="drawer-bg" data-close="drawer"></div>
       <aside class="drawer" role="dialog" aria-modal="true" aria-label="Your cart">
         <div class="d-head"><h2>Cart (${count})</h2><button class="x" style="position:static" data-close="drawer" aria-label="Close cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -1031,10 +1032,13 @@ function renderModal(){
           <div class="price">${money(p.price * l.qty)}</div></div>`; }).join('')
           : `<div class="empty"><h3>Your cart is empty</h3><span>Add a hoodie or tee to get started.</span><button class="btn" data-close="drawer">Keep shopping</button></div>`}</div>
         ${state.cart.length ? `<div class="d-foot">${bs?`<div class="sub"><b>Items</b><span>${money(sub0)}</span></div><div class="sub dcr"><b>Bundle savings</b><span>−${money(bs)}</span></div>`:''}<div class="sub"><b>Subtotal</b><span>${money(sub)}</span></div>
-          ${dAmt?`<div class="sub dcr"><b>Discount${state.pct?` · ${state.pct}% off`:''}</b><span>−${money(dAmt)}</span></div><div class="sub"><b>Total</b><span>${money(sub-dAmt)}</span></div>`:''}
+          ${dAmt?`<div class="sub dcr"><b>Discount${state.pct?` · ${state.pct}% off`:''}</b><span>−${money(dAmt)}</span></div>`:''}
+          <div class="sub"><b>Shipping</b><span>${ship?money(ship):`<s style="opacity:.5;margin-right:6px">${money(SHIP_FLAT)}</s>Free`}</span></div>
+          ${ship?`<p class="note">Add ${money(Math.floor(SHIP_FREE_OVER - sub) + 1)} more for free shipping.</p>`:''}
+          <div class="sub"><b>Total</b><span>${money(sub - dAmt + ship)}</span></div>
           <div class="disc">${hasCode?`<span class="dtag">${state.code}</span><button type="button" data-copycode="${state.code}">Copy</button><button type="button" data-removecode>Remove</button>`:`<input id="dcode" type="text" placeholder="Discount code" autocomplete="off" autocapitalize="characters" value="${state.codeInput||''}"><button type="button" data-applycode>Apply</button>`}</div>
           ${hasCode&&bs?`<p class="note dmsg">Your code can’t be combined with bundle savings. Remove the bundle to use it.</p>`:''}
-          <p class="note dmsg" id="dmsg">${state.dmsg||''}</p><p class="note">Shipping and taxes calculated at checkout.</p>
+          <p class="note dmsg" id="dmsg">${state.dmsg||''}</p><p class="note">Taxes calculated at checkout.</p>
           <label class="agree ${state.agreeErr?'bad':''}"><input type="checkbox" data-agree ${state.agree?'checked':''}><span class="box" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="txt">I understand that all sales are final. No exchanges or refunds.</span></label>
           <button class="btn block solid" data-checkout>Checkout</button><p class="note" id="co" role="status">${state.agreeErr?'Please confirm that all sales are final to continue.':''}</p></div>` : ''}
       </aside></div>`;
