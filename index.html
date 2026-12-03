@@ -667,6 +667,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @keyframes hxflick{0%,86%,100%{filter:none}88%{filter:brightness(.4)}90%{filter:brightness(1.6)}92%{filter:brightness(.7)}}
 @keyframes hxbeam{0%,100%{opacity:0;width:6%}50%{opacity:.7;width:16%}}
 @media (prefers-reduced-motion:reduce){.hxe,.hxb{animation:none !important}.hxe{opacity:.9}}
+
+/* soft fade-up intro */
+@keyframes hxfu{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes hxfuc{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-photo{animation:hxfu 1.6s cubic-bezier(.22,.61,.36,1) both !important}
+.hero-copy{animation:hxfuc 1.2s cubic-bezier(.22,.61,.36,1) .55s both}
+@media (prefers-reduced-motion:reduce){.hero-photo,.hero-copy{animation:none !important}}
 </style>
 </head>
 <body><div id="ld"><div class="box"><div class="fr"><img id="ldim" alt=""></div><div class="brand">HØNTÉRX</div><div class="pct" id="ldpc">000</div><div class="bar"><i id="ldbr"></i></div></div></div>
