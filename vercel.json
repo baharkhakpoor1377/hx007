@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/why", "destination": "/", "permanent": false },
+    { "source": "/why.html", "destination": "/", "permanent": false }
+  ]
 }
