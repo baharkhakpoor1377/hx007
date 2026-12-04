@@ -696,6 +696,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <a href="#shop" data-filter="hoodies">Hoodies</a>
       
       <a href="#shop" data-filter="caps">Caps</a>
+      <a href="highlights">Highlights</a>
     </nav>
     <div class="nav-r"><div class="cur" id="cur" role="group" aria-label="Currency"><button type="button" data-cur="CAD" class="on">CAD</button><button type="button" data-cur="USD">USD</button></div><button class="holo round sm" id="cartBtn" aria-label="Open cart">
       <span class="badge" id="cartCount">0</span>
@@ -760,7 +761,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="f-grid">
       <div><div class="lab">Shop</div><a href="#shop" data-filter="all">All products</a><a href="#shop" data-filter="hoodies">Hoodies</a></div>
       <div><div class="lab">Support</div><a href="#top">Shipping</a><a href="#top">Size guide</a><a href="#top">Contact</a></div>
-      <div><div class="lab">About</div><a href="#top">Stockists</a></div>
+      <div><div class="lab">About</div><a href="highlights">Highlights</a><a href="#top">Stockists</a></div>
       <div><div class="lab">Legal</div><a href="terms.html">Terms</a><a href="#top">Privacy</a></div>
     </div>
     <div class="f-bot"><span>Copyright © 2026 Høntérx. All rights reserved.</span><span>Terms of Use &nbsp;|&nbsp; Privacy Policy</span></div>
@@ -1153,6 +1154,8 @@ document.addEventListener('change',e=>{ const a=e.target.closest&&e.target.close
   addEventListener('scroll',upd,{passive:true}); upd(); })();
 
 $('#fbtn').addEventListener('click',()=>sheet(true));$('#fsbg').addEventListener('click',()=>sheet(false));$('#fdone').addEventListener('click',()=>sheet(false));
+
+(function(){try{var q=new URLSearchParams(location.search).get('open');if(q){window.addEventListener('load',function(){setTimeout(function(){if(byId(q)){openModal(q)}},500)})}}catch(e){}})();
 </script>
 <script>(function(){function f(){var c=document.querySelector('.card');document.querySelectorAll('.pslot').forEach(function(s){var one=matchMedia('(max-width:680px)').matches;s.style.height=(one&&c)?c.getBoundingClientRect().height+'px':'';s.style.aspectRatio=(one&&c)?'auto':''})}addEventListener('resize',f);addEventListener('load',f);new MutationObserver(f).observe(document.querySelector('.grid')||document.body,{childList:true});setTimeout(f,300);setTimeout(f,1200)})();</script>
 <script>(function(){var ld=document.getElementById('ld');try{if(sessionStorage.getItem('hxld')){ld.remove();return}}catch(e){}
