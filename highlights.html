@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Highlights · Høntérx</title><meta name="description" content="Scroll through the Burgundy Paw Hoodie and Havoc Oversized Tee, feature by feature."><meta name="theme-color" content="#000000"><style>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Details · Høntérx</title><meta name="description" content="Scroll through the Burgundy Paw Hoodie and Havoc Oversized Tee, feature by feature."><meta name="theme-color" content="#000000"><style>
 :root{--ph:100vh;--ph:100dvh;--a:0deg;--sf:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#000;color:#f5f5f7;font-family:var(--sf);overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -16,7 +16,7 @@ html,body{height:100%;background:#000;color:#f5f5f7;font-family:var(--sf);overfl
 .sn.on{transform:none;opacity:1}
 .sn h4{font-size:19px;font-weight:600;letter-spacing:-.02em}
 .sn div{display:flex;gap:22px;align-items:center;font-size:12px;color:#c7c7cc}
-.buy{background:#0071e3;color:#fff !important;border-radius:980px;padding:6px 14px;font-size:12px;font-weight:500;text-decoration:none}
+.buy{color:#fff !important;border:1px solid transparent;border-radius:999px;padding:7px 18px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:linear-gradient(160deg,#2c2d33,#0d0d10) padding-box,conic-gradient(from var(--a),#10388a 0deg,#2b6c99 70deg,#a8541a 180deg,#9a6a3c 230deg,#10388a 360deg) border-box;animation:ang 6s linear infinite;box-shadow:0 0 14px rgba(150,130,255,.2)}
 .track{position:relative}
 .stick{position:sticky;top:0;height:var(--ph);overflow:hidden}
 .hd{position:relative;height:100%}
@@ -166,7 +166,7 @@ const PRODUCTS=[
  ['d4','Fit','Oversized. Dropped.','Dropped shoulders and a boxy body for a heavier, relaxed drape.'],
  ['d5','Back','Clean back.','Nothing to add. The back stays plain so the front does the talking.']]}
 ];
-function heroH(s){const W='Highlights.';
+function heroH(s){const W='Details.';
  if(s==='fill')return '<h1 class="h1 hw fw"><span class="ol">'+W+'</span><span class="fl">'+W+'</span><b class="cur"></b></h1>';
  return '<h1 class="h1 hw '+(s==='mark'?'mk':'gw')+'">'+(s==='mark'?'<i class="mkb"></i>':'')+W.split('').map(c=>'<span class="l">'+c+'</span>').join('')+'</h1>'}
 const STY=['glow'],NS=0,BIG=[{h:2.3,x:.5,y:'top'}],WS=[.85],TR=['dissolve'],MVD=[{hE:.6,cx:.27,cy:.53,co:'alt',cards:'sheet'}],MVM=[{hE:.36,cx:.5,cy:.39,co:'alt',cards:'sheet'}],MV=[Object.assign({},MVD[0])];
@@ -181,7 +181,7 @@ function secHTML(pr,sty,first,slices){
 STY.forEach(function(sty,pi){
  const el=document.createElement('section');el.className='pane th1 m-sheet sv5 wh'+(pi==0?' on':'');
  el.innerHTML='<nav class="gn"><a class="br" href="/">HØNTÉRX</a><div><a href="/#shop">Shop</a><a href="/#shop">Hoodies</a><a href="/#shop">Tees</a><a href="/#shop">Caps</a></div></nav>'
- +'<div class="sn"><h4></h4><div><span>Highlights</span><span class="pz"></span><a class="buy" href="/?open=h6">Buy</a></div></div>'
+ +'<div class="sn"><h4></h4><div><span>Details</span><span class="pz"></span><a class="buy" href="/?open=h6">Buy</a></div></div>'
  +secHTML(PRODUCTS[0],sty,true)+secHTML(PRODUCTS[1],sty,false)
  +'<section class="outro"><div><div class="e2">The Høntérx collection</div><h2 class="h2 g">Ready to wear it?</h2><p>Hoodies, tees and caps, made to last.</p><a class="btn" href="/#shop">Shop now <span>→</span></a></div></section>';
  document.getElementById('panes').appendChild(el);
