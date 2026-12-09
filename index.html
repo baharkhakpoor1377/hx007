@@ -739,6 +739,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div></div>
       <div class="hz-vl" id="hzVl"><canvas id="hzCv" role="img" aria-label="Høntérx hero animation"></canvas></div>
       <div class="hz-rim" id="hzRim"></div>
+      <div class="hz-intro" id="hzIntro"><div class="hz-big">Høntérx</div></div>
       <canvas id="hzStars" aria-hidden="true"></canvas>
       <div class="hz-cue" id="hzCue"><i></i>Scroll</div>
     </div></div>
@@ -1239,7 +1240,7 @@ document.getElementById('offGo').onclick=close;
 <script id="hz-js">(function(){
 var sec=document.getElementById('heroScroll');if(!sec)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){sec.classList.add('hz-static');return}
-var N=56,F=new Array(N),$=function(i){return document.getElementById(i)},tr=$('hzTrack'),stg=$('hzStage'),cv=$('hzCv'),cx=cv.getContext('2d'),vl=$('hzVl'),rim=$('hzRim'),cue=$('hzCue'),nav=document.querySelector('.nav');
+var N=56,F=new Array(N),$=function(i){return document.getElementById(i)},tr=$('hzTrack'),stg=$('hzStage'),cv=$('hzCv'),cx=cv.getContext('2d'),vl=$('hzVl'),rim=$('hzRim'),intro=$('hzIntro'),cue=$('hzCue'),nav=document.querySelector('.nav');
 var clamp=function(x,a,b){return Math.min(b===undefined?1:b,Math.max(a===undefined?0:a,x))},seg=function(p,a,b){return clamp((p-a)/(b-a))},sm=function(t){return t*t*(3-2*t)},lerp=function(a,b,t){return a+(b-a)*t};
 function load(i){var im=new Image();im.decoding='async';im.onload=function(){F[i]=im;last=-1;render()};im.src='img/hero/f'+String(i+1).padStart(3,'0')+'.webp'}
 var last=-1,P=0;load(0);
@@ -1253,7 +1254,7 @@ function render(){var p=prog();P=p;if(ST){ST.p=p;ST.warp=1-sm(seg(p,.55,.8))}
 draw(seg(p,.02,.62));cv.style.transform='scale('+lerp(1,1.18,sm(seg(p,0,.62)))+')';
 var R=Math.hypot(stg.clientWidth,stg.clientHeight)/2*1.05,k=sm(seg(p,.6,.92)),r=Math.pow(k,1.6)*R;
 vl.style.setProperty('--r',r+'px');rim.style.width=rim.style.height=(r*2)+'px';rim.style.opacity=(k>0&&k<1)?Math.min(1,k*8)*(1-seg(k,.85,1)):0;
-cue.style.opacity=1-seg(p,0,.05);
+intro.style.opacity=1-sm(seg(p,.02,.14));cue.style.opacity=1-seg(p,0,.05);
 vl.style.visibility=k>=1?'hidden':'visible'}
 function navh(){var h=nav?nav.offsetHeight:0;document.documentElement.style.setProperty('--nh',h+'px')}
 var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;render()})},{passive:true});
