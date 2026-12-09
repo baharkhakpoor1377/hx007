@@ -1251,14 +1251,14 @@ function draw(v){var want=Math.round(clamp(v)*(N-1)),i=want;while(i>0&&!F[i])i--
 function prog(){var nh=nav?nav.offsetHeight:0,T=tr.getBoundingClientRect().top+scrollY,range=tr.offsetHeight-stg.offsetHeight;return clamp((scrollY-(T-nh))/Math.max(1,range))}
 var ST;
 function render(){var p=prog();P=p;if(ST){ST.p=p;ST.warp=1-sm(seg(p,.55,.8))}
-draw(seg(p,.02,.62));cv.style.transform='scale('+lerp(1,1.18,sm(seg(p,0,.62)))+')';
-var R=Math.hypot(stg.clientWidth,stg.clientHeight)/2*1.05,k=sm(seg(p,.6,.92)),r=Math.pow(k,1.6)*R;
+var po=innerHeight>innerWidth,e1=po?.54:.62;draw(seg(p,.02,e1));cv.style.transform='scale('+lerp(1,1.18,sm(seg(p,0,e1)))+')';
+var R=Math.hypot(stg.clientWidth,stg.clientHeight)/2*1.05,k=sm(seg(p,po?.5:.6,po?.88:.92)),r=Math.pow(k,1.6)*R;
 vl.style.setProperty('--r',r+'px');rim.style.width=rim.style.height=(r*2)+'px';rim.style.opacity=(k>0&&k<1)?Math.min(1,k*8)*(1-seg(k,.85,1)):0;
 cue.style.opacity=1-seg(p,0,.05);
 vl.style.visibility=k>=1?'hidden':'visible'}
 function navh(){var h=nav?nav.offsetHeight:0;document.documentElement.style.setProperty('--nh',h+'px')}
 var tk=0;addEventListener('scroll',function(){if(tk)return;tk=1;requestAnimationFrame(function(){tk=0;render()})},{passive:true});
-addEventListener('resize',function(){navh();fit()});
+var lw=innerWidth,lh=innerHeight;addEventListener('resize',function(){if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;navh();fit()});
 /* stars */
 function Stars(o){var c=o.canvas,x=c.getContext('2d'),S=[],W,H,D=1,t0=performance.now(),lp=0,vel=0,lt=t0,API={p:0,warp:1,vis:1};
 var cols=[[255,255,255],[190,210,255]];
